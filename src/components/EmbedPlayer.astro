@@ -29,7 +29,9 @@ const image = cover
         height: c.height,
         fit: 'cover' as const,
     }));
-const youtubeSrc = new URL(src);
+const given = new URL(src);
+const youtubeSrc = new URL(`https://www.youtube-nocookie.com/embed/${given.pathname.split('/').pop()}`);
+given.searchParams.forEach((value, key) => { if (key !== 'si') youtubeSrc.searchParams.set(key, value); });
 youtubeSrc.searchParams.set('controls', '0');
 const pin = crop === 'top' ? { frame: 'bottom-0', cover: 'object-bottom' } : { frame: 'top-0', cover: 'object-top' };
 const frameClass = kind === 'short' ? `absolute left-0 w-full aspect-[9/16] ${pin.frame}` : 'absolute inset-0 w-full h-full';

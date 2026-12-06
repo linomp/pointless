@@ -6,7 +6,7 @@ crop: top
 section: projects
 order: 3
 kind: short
-src: https://youtube.com/embed/bX_7xIWTWeI
+src: https://www.youtube-nocookie.com/embed/bX_7xIWTWeI
 links:
   bandcamp: https://vigastada.bandcamp.com/track/forehead-removal
   instagram: https://www.instagram.com/vigastada
