@@ -4,10 +4,10 @@ genre: alt rock
 section: projects
 order: 4
 kind: youtube
-src: https://www.youtube.com/embed/MkSvA6f_lP4?si=Z_ReBpaYBrM6nMr4
+src: https://www.youtube-nocookie.com/embed/HArz0G73evk?si=Wwpe9qZWgZgyNdsB
 links:
   soundcloud: https://soundcloud.com/insertepseudonimoaqui/sets/demos-2016-2020
 ---
-{Inserte Pseudónimo Aquí} is my very first personal music project, started in 2013.
+My very first personal music project, started in 2013.
 
-Initially influenced more than anything by Nirvana (still my favorite band ever), the music evolved over the years together with my own taste, passing through periods of heavy obsession with artists like The Pixies, Sudakaya, Incubus, St. Vincent, Молчат Дома, The Hex Dispensers, Nag and Muro.
+Influences: Nirvana, Pixies, St. Vincent, Incubus, Stella Medusa (Manta, Ec.), Proyecto Secreto Simio (Guayaquil, Ec.), Hawaiian Gremlins, The Hex Dispensers, Crumb, Decibelles, Abuso, Muro, Karen Dió...
