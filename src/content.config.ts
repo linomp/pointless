@@ -13,6 +13,7 @@ const music = defineCollection({
         title: z.string().optional(),
         genre: z.string().optional(),
         featured: z.boolean().optional(),
+        crop: z.enum(['top', 'bottom']).optional(),
         links: z.object({
             bandcamp: z.url().optional(),
             spotify: z.url().optional(),

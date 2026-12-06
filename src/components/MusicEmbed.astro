@@ -5,41 +5,23 @@ import LinkIcons from './LinkIcons.astro';
 
 interface Props {
     entry: CollectionEntry<'music'>;
-    collapsible?: boolean;
 }
 
-const { entry, collapsible = false } = Astro.props;
+const { entry } = Astro.props;
 const { Content } = await render(entry);
-const player = { id: entry.id, kind: entry.data.kind, src: entry.data.src, cover: entry.data.cover, fallback: entry.data.fallback };
 ---
 
-{collapsible ? (
-    <div class="flex flex-col bg-black border">
-        <input type="checkbox" id={`open-${entry.id}`} class="peer appearance-none" />
-        <label for={`open-${entry.id}`} class="flex gap-x-2 p-3 cursor-pointer text-sm text-white select-none">
-            <span>&#8964;</span>
-            <span><span class="font-bold text-yellow-200">{entry.data.title}</span>{entry.data.genre && <span class="text-white"> · {entry.data.genre}</span>}</span>
-        </label>
-        <div class="hidden peer-checked:block border-t border-blue-300">
-            <EmbedPlayer {...player} lazy />
-            <div class="p-3 text-sm text-white md-body border-t">
-                <Content />
-                {entry.data.links && <LinkIcons links={entry.data.links} />}
-            </div>
-        </div>
-    </div>
-) : (
-<div class={entry.data.title ? 'grid grid-rows-subgrid row-span-3 gap-y-0' : 'flex flex-col'}>
+<div class="flex flex-col">
+    <EmbedPlayer id={entry.id} kind={entry.data.kind} src={entry.data.src} cover={entry.data.cover}
+        fallback={entry.data.fallback} crop={entry.data.crop} />
     {entry.data.title && (
-        <div class="bg-black p-3 border-b">
+        <div class="bg-black p-3 border-t">
             <h3 class="text-sm"><span class="font-bold text-yellow-200">{entry.data.title}</span>{entry.data.genre && <span class="text-white"> · {entry.data.genre}</span>}</h3>
         </div>
     )}
-    <EmbedPlayer {...player} />
 
     <div class="w-full grow flex flex-col bg-black text-white text-sm border-t p-3 md-body">
         <div class="my-auto"><Content /></div>
         {entry.data.links && <LinkIcons links={entry.data.links} />}
     </div>
 </div>
-)}

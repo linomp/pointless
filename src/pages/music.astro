@@ -31,8 +31,8 @@ const recommended = entries.filter((e) => e.data.section === 'recommended');
                 /solo-projects
             </div>
 
-            <div class="w-full grid md:grid-cols-2 items-start gap-4">
-                {others.map((entry) => <MusicEmbed entry={entry} collapsible />)}
+            <div class="w-full grid md:grid-cols-2 gap-6">
+                {others.map((entry) => <MusicEmbed entry={entry} />)}
             </div>
         </div>
 

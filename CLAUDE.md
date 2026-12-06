@@ -52,7 +52,6 @@ The owner cares a lot about this. **Use only these colours, in these roles.** Do
 | Hover on big yellow titles / CTAs | `hover:text-yellow-50` | `#fefce8` |
 | Category labels on cards | `text-blue-200` | `#bfdbfe` |
 | Secondary body text (`code.html`) | `text-gray-400` | `#9ca3af` |
-| Open accordion border | `border-blue-300` (solo projects in `MusicEmbed.astro`) | `#93c5fd` |
 | Tech pills only | `bg-fastapi(-light)`, `bg-svelte(-light)`, `bg-numpy`, `bg-javascript` | in `tailwind.config.cjs` |
 
 Tech-pill colours represent each technology's brand and are never used for anything else. Add a new one to `tailwind.config.cjs` only when adding a pill for a new technology.
@@ -176,8 +175,7 @@ image import). The grid handles fewer cards automatically.
 ### Music page entries (`src/content/music/`)
 
 Each player on `/music.html` is one Markdown file in `src/content/music/`. The
-file name is the entry id (also used for the accordion checkbox, `open-<id>`), so keep it
-unique. Copy an existing entry, e.g. `dxc.md` or `tonne.md`.
+file name is the entry id, so keep it unique. Copy an existing entry, e.g. `dxc.md` or `tonne.md`.
 
 For a **Bandcamp** album/track, save the album art next to the Markdown file and
 point `cover` at it (Bandcamp players can't be scraped for the art automatically):
@@ -204,8 +202,6 @@ YouTube embed URL automatically.
 
 ```yaml
 ---
-title: Masakrador
-genre: grindcore
 featured: true
 section: projects
 order: 1
@@ -228,8 +224,9 @@ Frontmatter fields:
 | `src` | yes | player embed URL |
 | `cover` | Bandcamp: yes / YouTube: optional | image next to the Markdown file |
 | `fallback` | Bandcamp: recommended | `href` + `text` for the link inside the iframe |
-| `title`, `genre` | projects | shown as `Title · genre` above the player |
-| `featured` | projects | `true`: card in the top row (at most three), text always shown. Otherwise the project is a closed accordion under `/solo-projects` that loads nothing until opened |
+| `title`, `genre` | projects | shown as `Title · genre` between the player and the text |
+| `crop` | no | Shorts only: the box is 5:8 (the bottom or top 10% is hidden), so part of the 9:16 video is cut off. `bottom` (default) or `top` says which end is cut |
+| `featured` | projects | `true`: card in the top row (at most three). Otherwise it goes under `/solo-projects` |
 | `links` | no | `bandcamp`, `spotify`, `soundcloud`, `instagram` URLs, shown as icons after "more:" (`LinkIcons.astro`) |
 
 The Markdown body is the text under the player; links there open in a new tab
@@ -320,11 +317,10 @@ No manual WebP conversion or online compression: the build does it (sharp, defau
 `Layout.astro` holds the `<head>` (favicon, preloaded self-hosted Roboto Mono via the Fonts API, CSS), the nav (HOME / CODE / MUSIC / GALLERY + GitHub & LinkedIn SVGs), the sticky footer (Home / Source / Contact, © year) and the tiled body background (optimized with `getImage()` because inline styles aren't processed). Pages only provide their content.
 
 ### Music cards (`MusicEmbed.astro`)
-- **Featured projects and recommended:** header (projects only), player, then the text in a box that stretches so all cards in a row are the same height. Project cards use `grid-rows-subgrid row-span-3`, so headers, players and texts line up across the row.
-- **Solo projects (`collapsible`):** CSS-only accordion: hidden checkbox (`open-<id>`) + `<label>` + sibling `hidden peer-checked:block` div, using Tailwind's `peer`. No JS. The player gets `lazy`: its cover is a CSS background (not an `<img>`), so nothing downloads while the accordion is closed.
+- Every card is the player, then `Title · genre` (projects only), then the text in a box that stretches so all cards in a row are the same height. The text is vertically centred, with the "more:" links at the bottom.
 
 ### Embeds
-The cover sits over a fixed-aspect iframe box from the start. The inline script in `Layout.astro` waits **1500 ms** after the iframe's `load` (the player's own JS is still drawing before that), then fades the cover out. Ids come from the content file name (`<id>`, `<id>_placeholder`, `open-<id>`). `kind` picks `aspect-video` (YouTube), `aspect-[9/16]` (Short) or `aspect-square` (Bandcamp) via full class names.
+The cover sits over a fixed-aspect iframe box from the start. The inline script in `Layout.astro` waits **1500 ms** after the iframe's `load` (the player's own JS is still drawing before that), then fades the cover out. Ids come from the content file name (`<id>`, `<id>_placeholder`). `kind` picks `aspect-video` (YouTube), `aspect-[9/16]` (Short) or `aspect-square` (Bandcamp) via full class names.
 
 Known limitations (accepted, keep them in mind when debugging):
 - No fallback: if JS is off or the iframe never fires `load`, the cover stays (not clickable).

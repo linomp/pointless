@@ -2,6 +2,7 @@
 title: Vigastada
 genre: death metal
 featured: true
+crop: top
 section: projects
 order: 3
 kind: short
