@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// One markdown file per embed on the music page; the body is the "Details" text.
+// One markdown file per embed on the music page; the body is the text under the player.
 // YouTube entries get their thumbnail fetched at build time; Bandcamp entries need a "cover:" (album art) next to the file.
 const music = defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/music' }),

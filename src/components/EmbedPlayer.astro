@@ -31,19 +31,22 @@ const image = cover
     }));
 const youtubeSrc = new URL(src);
 youtubeSrc.searchParams.set('controls', '0');
+const pin = crop === 'top' ? { frame: 'bottom-0', cover: 'object-bottom' } : { frame: 'top-0', cover: 'object-top' };
+const frameClass = kind === 'short' ? `absolute left-0 w-full aspect-[9/16] ${pin.frame}` : 'absolute inset-0 w-full h-full';
+const coverClass = kind === 'short' ? `w-full h-full object-cover ${pin.cover}` : 'w-full h-full object-cover';
 ---
 
 <div class={`relative w-full ${aspect}`}>
     {kind === 'youtube' || kind === 'short' ? (
-        <iframe id={id} onload="setupPlaceholderReplacement(event)" class={kind === 'short' ? { bottom: 'absolute top-0 left-0 w-full aspect-[9/16]', top: 'absolute bottom-0 left-0 w-full aspect-[9/16]' }[crop] : 'absolute inset-0 w-full h-full'}
+        <iframe id={id} onload="setupPlaceholderReplacement(event)" class={frameClass}
             loading="lazy" src={youtubeSrc.toString()} title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     ) : (
-        <iframe id={id} onload="setupPlaceholderReplacement(event)" class="absolute inset-0 w-full h-full"
+        <iframe id={id} onload="setupPlaceholderReplacement(event)" class={frameClass}
             loading="lazy" src={src} seamless>{fallback && <a href={fallback.href}>{fallback.text}</a>}</iframe>
     )}
     <div id={`${id}_placeholder`} class="embed-cover absolute inset-0">
-        <Img {...image} alt="" loading="eager" class={kind === 'short' ? { bottom: 'w-full h-full object-cover object-top', top: 'w-full h-full object-cover object-bottom' }[crop] : 'w-full h-full object-cover'} />
+        <Img {...image} alt="" loading="eager" class={coverClass} />
     </div>
 </div>

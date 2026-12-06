@@ -16,7 +16,7 @@ const items = [
     <div class="flex items-center gap-x-4 mt-3">
         <span>more:</span>
         {items.map((i) => (
-            <a href={i.href} target="_blank" title={i.label} aria-label={i.label} class="!text-yellow-200 hover:!text-purple-400">
+            <a href={i.href} target="_blank" title={i.label} aria-label={i.label} class="text-yellow-200 hover:text-purple-400">
                 {i.key === 'bandcamp' && (
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z" />

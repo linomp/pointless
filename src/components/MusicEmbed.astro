@@ -20,8 +20,8 @@ const { Content } = await render(entry);
         </div>
     )}
 
-    <div class="w-full grow flex flex-col bg-black text-white text-sm border-t p-3 md-body">
-        <div class="my-auto"><Content /></div>
+    <div class="w-full grow flex flex-col bg-black text-white text-sm border-t p-3">
+        <div class="my-auto md-body"><Content /></div>
         {entry.data.links && <LinkIcons links={entry.data.links} />}
     </div>
 </div>
