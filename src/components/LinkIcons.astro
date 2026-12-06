@@ -1,0 +1,54 @@
+---
+interface Props {
+    links: { bandcamp?: string; spotify?: string; soundcloud?: string; instagram?: string };
+}
+
+const { links } = Astro.props;
+const items = [
+    { key: 'bandcamp', label: 'Bandcamp', href: links.bandcamp },
+    { key: 'spotify', label: 'Spotify', href: links.spotify },
+    { key: 'soundcloud', label: 'Soundcloud', href: links.soundcloud },
+    { key: 'instagram', label: 'Instagram', href: links.instagram },
+].filter((i) => i.href);
+---
+
+{items.length > 0 && (
+    <div class="flex items-center gap-x-4 mt-3">
+        <span>more:</span>
+        {items.map((i) => (
+            <a href={i.href} target="_blank" title={i.label} aria-label={i.label} class="!text-yellow-200 hover:!text-purple-400">
+                {i.key === 'bandcamp' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z" />
+                    </svg>
+                )}
+                {i.key === 'spotify' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="11" fill="currentColor" />
+                        <g fill="none" stroke="#000000" stroke-linecap="round">
+                            <path d="M6.3 9.3c3.7-1.2 8-.9 11.4.9" stroke-width="1.8" />
+                            <path d="M6.9 12.6c3.1-.9 6.6-.6 9.5.9" stroke-width="1.6" />
+                            <path d="M7.5 15.7c2.5-.6 5.1-.4 7.4.7" stroke-width="1.4" />
+                        </g>
+                    </svg>
+                )}
+                {i.key === 'soundcloud' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="0.5" y="13" width="1.3" height="4.5" />
+                        <rect x="2.8" y="11.5" width="1.3" height="6" />
+                        <rect x="5.1" y="10" width="1.3" height="7.5" />
+                        <rect x="7.4" y="9" width="1.3" height="8.5" />
+                        <path d="M10 17.5V8.2a6 6 0 0 1 9.8 3.4a3 3 0 0 1 .7 5.9Z" />
+                    </svg>
+                )}
+                {i.key === 'instagram' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+                    </svg>
+                )}
+            </a>
+        ))}
+    </div>
+)}

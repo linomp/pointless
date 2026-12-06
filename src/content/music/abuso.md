@@ -1,6 +1,6 @@
 ---
 section: recommended
-order: 4
+order: 3
 kind: bandcamp
 src: https://bandcamp.com/EmbeddedPlayer/album=1579120038/size=large/bgcol=333333/linkcol=ffffff/minimal=true/track=2513756695/transparent=true/
 cover: ./abuso.webp

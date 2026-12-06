@@ -1,13 +1,15 @@
 ---
+title: Vigastada
+genre: death metal
+featured: true
 section: projects
 order: 3
-kind: youtube
+kind: short
 src: https://youtube.com/embed/bX_7xIWTWeI
+links:
+  bandcamp: https://vigastada.bandcamp.com/track/forehead-removal
+  instagram: https://www.instagram.com/vigastada
 ---
-Vigastada is a new death metal band formed with a couple friends from Barcelona. 
+New band formed with a couple friends from Barcelona. 
 
 Rehearsal clip recorded in Popradar, The Hague on 07/2025.
-
-[Check our Bandcamp](https://vigastada.bandcamp.com/track/forehead-removal)
-
-[Follow us on IG](https://www.instagram.com/vigastada)
