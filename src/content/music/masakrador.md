@@ -1,15 +1,16 @@
 ---
+title: Masakrador
+genre: grindcore
+featured: true
 section: projects
-order: 2
-kind: youtube
-src: https://www.youtube.com/embed/vEPR8mTL3fM?si=qot_3nNyWjDougJX
+order: 1
+kind: short
+src: https://www.youtube-nocookie.com/embed/n_MnHLKnFO0?si=Z3VVjXUI1rMlmhE4
+links:
+  bandcamp: https://masakrador593.bandcamp.com/
+  spotify: https://open.spotify.com/intl-es/track/6MwtXBd40MTGYP91q0ioid?si=29cb05bc21a64d87
+  instagram: https://www.instagram.com/masakrador_ec
 ---
-Masakrador is a goregrind/grindcore duo formed with my cousin.
+Grind duo formed with my cousin in Manta, Ecuador.
 
-This live session was recorded in Manta (EC) on 02/2025.
-
-[Check our Bandcamp](https://masakrador593.bandcamp.com/)
-
-[Listen to our single on Spotify](https://open.spotify.com/intl-es/track/6MwtXBd40MTGYP91q0ioid?si=29cb05bc21a64d87)
-
-[Follow us on IG](https://www.instagram.com/masakrador_ec)
+This drumcam is a studio take from our recent single released on 10/2026.

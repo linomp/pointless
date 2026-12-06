@@ -1,13 +1,15 @@
 ---
+title: Dinner Christians
+genre: grindcore
+featured: true
 section: projects
-order: 1
-kind: youtube
-src: https://www.youtube-nocookie.com/embed/QV-yRW7MrXw
+order: 2
+kind: short
+src: https://www.youtube-nocookie.com/embed/Svrp2t--KLs?si=ivPGAuIphZbTm8wf
+links:
+  bandcamp: https://dinnerchristians.bandcamp.com/
+  instagram: https://www.instagram.com/dinnerchristians/
 ---
-DxC is a grindcore band with estonian roots. I joined and played my first shows with them in early 2026.
+Band with estonian roots. I joined and played my first shows with them in early 2026.
 
-Clip recorded in Leiden on 07/2026 during rehearsals for an upcoming recording.
-
-[Bandcamp](https://dinnerchristians.bandcamp.com/)
-
-[Instagram](https://www.instagram.com/dinnerchristians/)
+Clip recorded in Leiden on 11/2026, practicing new material.

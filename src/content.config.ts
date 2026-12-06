@@ -9,7 +9,16 @@ const music = defineCollection({
     schema: ({ image }) => z.object({
         section: z.enum(['projects', 'recommended']),
         order: z.number(),
-        kind: z.enum(['youtube', 'bandcamp']),
+        kind: z.enum(['youtube', 'short', 'bandcamp']),
+        title: z.string().optional(),
+        genre: z.string().optional(),
+        featured: z.boolean().optional(),
+        links: z.object({
+            bandcamp: z.url().optional(),
+            spotify: z.url().optional(),
+            soundcloud: z.url().optional(),
+            instagram: z.url().optional(),
+        }).optional(),
         src: z.url(),
         // Required for bandcamp; for youtube it overrides the fetched thumbnail
         cover: image().optional(),

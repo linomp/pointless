@@ -1,11 +1,13 @@
 ---
+title: MAMAVERGA
+genre: crust/BM
 section: projects
-order: 4
+order: 5
 kind: youtube
 src: https://www.youtube-nocookie.com/embed/EaXPl62ecx4?si=f3eSAx1BvNFsz6M6
+links:
+  soundcloud: https://soundcloud.com/insertepseudonimoaqui/sets/mmv
 ---
-Solo project leaning towards crust/BM, still work in progress.
+MMV is a spin off project that came about when i started listening to Abuso, Doomsday, Curetaje, Stinker, Shoki, Deshuesadero, etc.
 
 Instrumental demo recorded in Turin on 07/2024.
-
-Listen to more stuff from MAMAVERGA [on Soundcloud](https://soundcloud.com/insertepseudonimoaqui/mamaverga-kiero-volarme-la-puta-kabeza-borrador)!

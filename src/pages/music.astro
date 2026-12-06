@@ -5,6 +5,8 @@ import MusicEmbed from '../components/MusicEmbed.astro';
 
 const entries = (await getCollection('music')).sort((a, b) => a.data.order - b.data.order);
 const projects = entries.filter((e) => e.data.section === 'projects');
+const featured = projects.filter((e) => e.data.featured).slice(0, 3);
+const others = projects.filter((e) => !featured.includes(e));
 const recommended = entries.filter((e) => e.data.section === 'recommended');
 ---
 
@@ -15,25 +17,32 @@ const recommended = entries.filter((e) => e.data.section === 'recommended');
         </span>
     </div>
 
-    <div class="flex flex-col mb-12 mt-4 md:mx-12 px-4">
-        <div class="flex flex-col sm:items-center md:items-start w-full">
+    <div class="flex flex-col w-full max-w-[980px] mx-auto mb-12 mt-4 px-4">
+        <div class="flex flex-col items-start w-full">
             <div class="mt-4 mb-4 p-4 bg-black text-medium font-bold text-yellow-200  text-2xl w-fit">
                 /my-projects
             </div>
 
-            <div class="w-full grid md:grid-cols-1 xl:grid-cols-4 gap-8">
-                {projects.map((entry) => <MusicEmbed entry={entry} />)}
+            <div class="w-full grid md:grid-cols-3 gap-6">
+                {featured.map((entry) => <MusicEmbed entry={entry} open />)}
+            </div>
+
+            <div class="mt-8 mb-4 p-3 bg-black font-bold text-yellow-200 text-lg w-fit">
+                /solo-projects
+            </div>
+
+            <div class="w-full grid md:grid-cols-2 items-start gap-4">
+                {others.map((entry) => <MusicEmbed entry={entry} collapsible />)}
             </div>
         </div>
 
-        <div class=" flex flex-col mt-8 sm:items-center md:items-start w-full">
-
+        <div class="flex flex-col mt-8 items-start w-full">
             <div class="mb-4 p-4 bg-black text-medium font-bold text-yellow-200  text-2xl w-fit">
                 /recommended
             </div>
 
-            <div class="w-full grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
-                {recommended.map((entry) => <MusicEmbed entry={entry} />)}
+            <div class="w-full grid grid-cols-2 sm:grid-cols-5 gap-4">
+                {recommended.map((entry) => <MusicEmbed entry={entry} open />)}
             </div>
         </div>
     </div>

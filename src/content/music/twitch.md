@@ -1,6 +1,6 @@
 ---
 section: recommended
-order: 2
+order: 1
 kind: bandcamp
 src: https://bandcamp.com/EmbeddedPlayer/album=119892445/size=large/bgcol=333333/linkcol=ffffff/minimal=true/transparent=true/
 cover: ./twitch.webp
