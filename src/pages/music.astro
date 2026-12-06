@@ -24,7 +24,7 @@ const recommended = entries.filter((e) => e.data.section === 'recommended');
             </div>
 
             <div class="w-full grid md:grid-cols-3 gap-6">
-                {featured.map((entry) => <MusicEmbed entry={entry} open />)}
+                {featured.map((entry) => <MusicEmbed entry={entry} />)}
             </div>
 
             <div class="mt-8 mb-4 p-3 bg-black font-bold text-yellow-200 text-lg w-fit">
@@ -42,7 +42,7 @@ const recommended = entries.filter((e) => e.data.section === 'recommended');
             </div>
 
             <div class="w-full grid grid-cols-2 sm:grid-cols-5 gap-4">
-                {recommended.map((entry) => <MusicEmbed entry={entry} open />)}
+                {recommended.map((entry) => <MusicEmbed entry={entry} />)}
             </div>
         </div>
     </div>

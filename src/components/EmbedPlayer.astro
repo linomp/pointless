@@ -24,16 +24,21 @@ const aspect = { youtube: 'aspect-video', bandcamp: 'aspect-square', short: 'asp
 if (!cover && kind === 'bandcamp') throw new Error(`Bandcamp embed "${id}" needs a cover image (the album art).`);
 const image = cover
     ? { src: cover, width: Math.min(cover.width, 800) }
-    : kind === 'youtube' ? { ...(await youtubeCover(src)), fit: 'cover' as const }
-    : await youtubeCover(src).then((c) => ({ src: c.src, width: Math.round(c.height * 9 / 16), height: c.height, fit: 'cover' as const }));
-const youtubeSrc = (() => { const u = new URL(src); u.searchParams.set('controls', '0'); return u.toString(); })();
+    : await youtubeCover(src).then((c) => ({
+        src: c.src,
+        width: kind === 'short' ? Math.round(c.height * 9 / 16) : c.width,
+        height: c.height,
+        fit: 'cover' as const,
+    }));
+const youtubeSrc = new URL(src);
+youtubeSrc.searchParams.set('controls', '0');
 const lazyCover = lazy ? (await getImage(image)).src : undefined;
 ---
 
 <div class={`relative w-full ${aspect}`}>
     {kind === 'youtube' || kind === 'short' ? (
         <iframe id={id} onload="setupPlaceholderReplacement(event)" class="absolute inset-0 w-full h-full"
-            loading="lazy" src={youtubeSrc} title="YouTube video player" frameborder="0"
+            loading="lazy" src={youtubeSrc.toString()} title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     ) : (

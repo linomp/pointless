@@ -1,5 +1,4 @@
 ---
-// One entry of the music collection: player + "Details" accordion with the markdown body.
 import { render, type CollectionEntry } from 'astro:content';
 import EmbedPlayer from './EmbedPlayer.astro';
 import LinkIcons from './LinkIcons.astro';
@@ -7,11 +6,11 @@ import LinkIcons from './LinkIcons.astro';
 interface Props {
     entry: CollectionEntry<'music'>;
     collapsible?: boolean;
-    open?: boolean;
 }
 
-const { entry, collapsible = false, open = false } = Astro.props;
+const { entry, collapsible = false } = Astro.props;
 const { Content } = await render(entry);
+const player = { id: entry.id, kind: entry.data.kind, src: entry.data.src, cover: entry.data.cover, fallback: entry.data.fallback };
 ---
 
 {collapsible ? (
@@ -22,8 +21,7 @@ const { Content } = await render(entry);
             <span><span class="font-bold text-yellow-200">{entry.data.title}</span>{entry.data.genre && <span class="text-white"> · {entry.data.genre}</span>}</span>
         </label>
         <div class="hidden peer-checked:block border-t border-blue-300">
-            <EmbedPlayer id={entry.id} kind={entry.data.kind} src={entry.data.src} cover={entry.data.cover}
-                fallback={entry.data.fallback} lazy />
+            <EmbedPlayer {...player} lazy />
             <div class="p-3 text-sm text-white md-body border-t">
                 <Content />
                 {entry.data.links && <LinkIcons links={entry.data.links} />}
@@ -37,25 +35,11 @@ const { Content } = await render(entry);
             <h3 class="text-sm"><span class="font-bold text-yellow-200">{entry.data.title}</span>{entry.data.genre && <span class="text-white"> · {entry.data.genre}</span>}</h3>
         </div>
     )}
-    <EmbedPlayer id={entry.id} kind={entry.data.kind} src={entry.data.src} cover={entry.data.cover}
-        fallback={entry.data.fallback} />
+    <EmbedPlayer {...player} />
 
-    {open ? (
-        <div class="w-full grow flex flex-col bg-black text-white text-sm border-t p-3 md-body">
-            <div class="my-auto"><Content /></div>
-            {entry.data.links && <LinkIcons links={entry.data.links} />}
-        </div>
-    ) : (
-        <li class="w-full self-start bg-black text-white item text-sm border-t">
-            <input type="checkbox" id={`detail-${entry.id}`} class="peer appearance-none" />
-            <label for={`detail-${entry.id}`} class="py-4 cursor-pointer grow">
-                <p>&#8964; Details</p>
-            </label>
-            <div class="content md-body">
-                <Content />
-                {entry.data.links && <LinkIcons links={entry.data.links} />}
-            </div>
-        </li>
-    )}
+    <div class="w-full grow flex flex-col bg-black text-white text-sm border-t p-3 md-body">
+        <div class="my-auto"><Content /></div>
+        {entry.data.links && <LinkIcons links={entry.data.links} />}
+    </div>
 </div>
 )}
